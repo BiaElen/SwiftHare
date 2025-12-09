@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard - Swift Hare</title>
+  <link rel="icon" type="image/svg+xml" href="Imagens/logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <img src="Imagens/logo-swift-hare.png" alt="Swift Hare Logo" class="logo-icon">
+        <span>Swift Hare</span>
+      </div>
+      <div class="nav-links">
+        <a href="entregas.html" class="nav-link">Entregas</a>
+        <a href="nova.html" class="nav-link">Nova Entrega</a>
+        <a href="index.html" class="nav-link login-btn">Sair</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard-container">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Bem-vindo ao seu painel de controle</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Entregas Totais</h3>
+          <span class="stat-icon"><i class="fas fa-box"></i></span>
+        </div>
+        <p class="stat-value">247</p>
+        <p class="stat-label">neste mês</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Concluídas</h3>
+          <span class="stat-icon"><i class="fas fa-check-circle"></i></span>
+        </div>
+        <p class="stat-value">220</p>
+        <p class="stat-label">89% completo</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Em Andamento</h3>
+          <span class="stat-icon"><i class="fas fa-truck"></i></span>
+        </div>
+        <p class="stat-value">18</p>
+        <p class="stat-label">em rota</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Atrasadas</h3>
+          <span class="stat-icon"><i class="fas fa-exclamation-circle"></i></span>
+        </div>
+        <p class="stat-value">9</p>
+        <p class="stat-label">requerem ação</p>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="chart-container">
+        <h2>Entregas por Status</h2>
+        <canvas id="statusChart"></canvas>
+      </div>
+      <div class="recent-deliveries">
+        <h2>Entregas Recentes</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Destino</th>
+              <th>Status</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1001</td>
+              <td>João Silva</td>
+              <td>São Paulo, SP</td>
+              <td><span class="badge badge-success">Concluída</span></td>
+              <td>08/12/2025</td>
+            </tr>
+            <tr>
+              <td>#1002</td>
+              <td>Maria Santos</td>
+              <td>Rio de Janeiro, RJ</td>
+              <td><span class="badge badge-info">Em rota</span></td>
+              <td>09/12/2025</td>
+            </tr>
+            <tr>
+              <td>#1003</td>
+              <td>Pedro Costa</td>
+              <td>Belo Horizonte, MG</td>
+              <td><span class="badge badge-warning">Atrasada</span></td>
+              <td>07/12/2025</td>
+            </tr>
+            <tr>
+              <td>#1004</td>
+              <td>Ana Paula Oliveira</td>
+              <td>Curitiba, PR</td>
+              <td><span class="badge badge-success">Concluída</span></td>
+              <td>08/12/2025</td>
+            </tr>
+            <tr>
+              <td>#1005</td>
+              <td>Carlos Mendes</td>
+              <td>Salvador, BA</td>
+              <td><span class="badge badge-info">Em rota</span></td>
+              <td>09/12/2025</td>
+            </tr>
+            <tr>
+              <td>#1006</td>
+              <td>Fernanda Rocha</td>
+              <td>Brasília, DF</td>
+              <td><span class="badge badge-success">Concluída</span></td>
+              <td>09/12/2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Swift Hare. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Gráfico de Entregas por Status
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(statusCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Concluídas', 'Em Andamento', 'Atrasadas'],
+        datasets: [{
+          data: [220, 18, 9, 0],
+          backgroundColor: [
+            '#9FC131',    // Verde para Concluídas
+            '#005C53',    // Verde-azulado para Em Andamento
+            '#E74C3C',    // Vermelho para Atrasadas
+          ],
+          borderColor: '#FFFFFF',
+          borderWidth: 2,
+          borderRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 20,
+              font: {
+                size: 14,
+                weight: '600'
+              },
+              color: '#042940',
+              usePointStyle: true,
+              pointStyle: 'circle'
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(4, 41, 64, 0.9)',
+            titleColor: '#FFFFFF',
+            bodyColor: '#FFFFFF',
+            padding: 12,
+            cornerRadius: 6,
+            titleFont: {
+              size: 14,
+              weight: '600'
+            },
+            bodyFont: {
+              size: 13
+            },
+            callbacks: {
+              label: function(context) {
+                return context.label + ': ' + context.parsed + ' entregas';
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
